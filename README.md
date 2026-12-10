@@ -28,3 +28,15 @@ O Party Time permite manter um catálogo de serviços e montar festas selecionan
 3. Consulte a lista ou os detalhes da festa e atualize ou remova os registros quando necessário.
 
 O projeto cobre operações CRUD (criar, consultar, atualizar e excluir) para serviços e festas, incluindo a associação entre festas e serviços.
+
+## Autor
+
+**Orlando Conceição Vilhalba de Almeida**
+
+Desenvolvedor Backend em formação, com foco em Python, Django, Django REST Framework, PostgreSQL, APIs REST e Docker, utilizando React como tecnologia complementar para integração das aplicações.
+
+GitHub: https://github.com/orlandoconceicao
+
+LinkedIn: https://www.linkedin.com/in/orlando-concei%C3%A7%C3%A3o-582234315
+
+Portfólio: https://orlandoconceicao.github.io/
