@@ -1,23 +1,30 @@
-﻿# Party Time
+# Party Time
 
-Aplicação web para gerenciamento de festas e eventos.
+Aplicação web para organizar festas e eventos, com cadastro de serviços e gerenciamento completo das festas.
 
 ## Sobre o projeto
 
-O Party Time é um projeto desenvolvido com o objetivo de facilitar o gerenciamento e a organização de festas, permitindo administrar informações relacionadas aos eventos.
+O Party Time permite manter um catálogo de serviços e montar festas selecionando os serviços que farão parte de cada evento. A aplicação acompanha o ciclo de gerenciamento: criação, consulta, edição e exclusão de serviços e festas.
+
+## Funcionalidades
+
+- Cadastrar, listar, consultar, editar e excluir serviços.
+- Criar festas associadas aos serviços escolhidos.
+- Listar todas as festas e visualizar os detalhes de uma festa.
+- Editar e excluir festas existentes.
+- Navegar entre as páginas da aplicação.
 
 ## Tecnologias
 
 - JavaScript
-- React
-- Node.js
+- React e React Router no frontend.
+- Node.js no backend.
+- Banco de dados para persistir festas e serviços.
 
-## Funcionalidades
+## Como funciona
 
-- Cadastro e gerenciamento de festas.
-- Organização de informações dos eventos.
-- Gerenciamento de dados da aplicação.
+1. Cadastre os serviços disponíveis para os eventos.
+2. Crie uma festa e selecione os serviços desejados.
+3. Consulte a lista ou os detalhes da festa e atualize ou remova os registros quando necessário.
 
-## Autor
-
-Orlando Conceição
+O projeto cobre operações CRUD (criar, consultar, atualizar e excluir) para serviços e festas, incluindo a associação entre festas e serviços.
