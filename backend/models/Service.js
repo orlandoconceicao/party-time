@@ -1,5 +1,6 @@
 const db = require("../config/database");
 
+// Cria a tabela de serviços caso ela ainda não exista.
 db.exec(`
     CREATE TABLE IF NOT EXISTS services (
         id INTEGER PRIMARY KEY AUTOINCREMENT,

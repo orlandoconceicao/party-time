@@ -1,6 +1,3 @@
-const path = require('node:path');
-require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
-
 const cors = require('cors');
 const express = require('express');
 const database = require('./config/database');
