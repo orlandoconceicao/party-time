@@ -29,6 +29,17 @@ O Party Time permite manter um catálogo de serviços e montar festas selecionan
 
 O projeto cobre operações CRUD (criar, consultar, atualizar e excluir) para serviços e festas, incluindo a associação entre festas e serviços.
 
+## Desenvolvimento local
+
+O projeto está preparado com React, TypeScript e Vite no frontend e Express com SQLite no backend.
+
+1. Em `backend`, instale as dependências com `npm install` e inicie a API com `npm run dev`.
+2. Em `frontend`, instale as dependências com `npm install` e inicie o Vite com `npm run dev`.
+3. A API fica disponível em `http://localhost:3000`; `GET /health` verifica a conexão com o SQLite.
+4. O Vite fica disponível em `http://localhost:5173`. Configure `VITE_API_URL` usando `frontend/.env` com base em `frontend/.env.example`.
+
+O arquivo do banco é criado em `backend/database/party_time.db` por padrão. O backend usa `backend/.env`; não versione arquivos `.env`.
+
 ## Autor
 
 **Orlando Conceição Vilhalba de Almeida**
