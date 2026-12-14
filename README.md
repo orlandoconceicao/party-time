@@ -40,6 +40,17 @@ O projeto está preparado com React, TypeScript e Vite no frontend e Express com
 
 O arquivo do banco é criado em `backend/database/party_time.db` por padrão. O backend usa `backend/.env`; não versione arquivos `.env`.
 
+## API de festas
+
+As rotas abaixo usam o prefixo `/api/parties`:
+
+- `GET /api/parties`: lista festas e os IDs dos serviços associados.
+- `GET /api/parties/:id`: consulta uma festa pelo ID.
+- `PUT /api/parties/:id`: atualiza título, organizador, descrição, orçamento, imagem e a lista de IDs em `services`.
+- `DELETE /api/parties/:id`: exclui a festa e seus relacionamentos; retorna `204` quando concluído.
+
+IDs inválidos retornam `400`, registros inexistentes retornam `404` e atualizações das festas e seus serviços são realizadas na mesma transação SQLite.
+
 ## Autor
 
 **Orlando Conceição Vilhalba de Almeida**

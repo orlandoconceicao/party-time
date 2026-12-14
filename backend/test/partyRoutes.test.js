@@ -1,0 +1,126 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { after, before, beforeEach, test } = require('node:test');
+
+const databasePath = path.join(os.tmpdir(), `party-time-${process.pid}.db`);
+process.env.DATABASE_PATH = databasePath;
+
+const app = require('../src/server');
+const database = require('../db/conn');
+const Party = require('../models/Party');
+
+let server;
+let apiUrl;
+
+before(async () => {
+  server = app.listen(0);
+  await new Promise((resolve, reject) => {
+    server.once('listening', resolve);
+    server.once('error', reject);
+  });
+  apiUrl = `http://127.0.0.1:${server.address().port}/api/parties`;
+});
+
+beforeEach(() => {
+  database.exec('DELETE FROM party_services; DELETE FROM parties; DELETE FROM services;');
+});
+
+after(async () => {
+  await new Promise((resolve) => server.close(resolve));
+  database.close();
+  for (const suffix of ['', '-shm', '-wal']) {
+    fs.rmSync(`${databasePath}${suffix}`, { force: true });
+  }
+});
+
+function createServices() {
+  const insertService = database.prepare(`
+    INSERT INTO services (name, description, price)
+    VALUES (?, ?, ?)
+  `);
+  return [
+    Number(insertService.run('Local', 'Espaço para eventos', 100).lastInsertRowid),
+    Number(insertService.run('Som', 'Equipamento de som', 50).lastInsertRowid),
+    Number(insertService.run('Buffet', 'Serviço de buffet', 75).lastInsertRowid),
+  ];
+}
+
+function createParty(services) {
+  return Party.create({
+    title: 'Festa de teste',
+    author: 'Organizador',
+    description: 'Uma descrição de teste',
+    budget: 500,
+    services,
+  });
+}
+
+test('GET lista festas, retorna relacionamentos e trata IDs inválidos ou ausentes', async () => {
+  const serviceIds = createServices();
+  const party = createParty(serviceIds.slice(0, 2));
+
+  const listResponse = await fetch(apiUrl);
+  assert.equal(listResponse.status, 200);
+  assert.deepEqual(await listResponse.json(), [party]);
+
+  const detailResponse = await fetch(`${apiUrl}/${party.id}`);
+  assert.equal(detailResponse.status, 200);
+  assert.deepEqual(await detailResponse.json(), party);
+
+  const invalidIdResponse = await fetch(`${apiUrl}/abc`);
+  assert.equal(invalidIdResponse.status, 400);
+
+  const missingIdResponse = await fetch(`${apiUrl}/999`);
+  assert.equal(missingIdResponse.status, 404);
+});
+
+test('PUT substitui a festa e serviços atomicamente e DELETE remove os relacionamentos', async () => {
+  const serviceIds = createServices();
+  const party = createParty(serviceIds.slice(0, 2));
+  const updatedData = {
+    title: 'Festa atualizada',
+    author: 'Nova organizadora',
+    description: 'Descrição atualizada',
+    budget: 750,
+    services: [serviceIds[2]],
+  };
+
+  const updateResponse = await fetch(`${apiUrl}/${party.id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(updatedData),
+  });
+  assert.equal(updateResponse.status, 200);
+  assert.deepEqual(await updateResponse.json(), {
+    id: party.id,
+    ...updatedData,
+    image: null,
+  });
+
+  const invalidUpdateResponse = await fetch(`${apiUrl}/${party.id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...updatedData, services: [999] }),
+  });
+  assert.equal(invalidUpdateResponse.status, 400);
+  const unchangedParty = Party.findById(party.id);
+  assert.equal(unchangedParty.title, updatedData.title);
+  assert.deepEqual(unchangedParty.services, [serviceIds[2]]);
+
+  const deleteResponse = await fetch(`${apiUrl}/${party.id}`, {
+    method: 'DELETE',
+  });
+  assert.equal(deleteResponse.status, 204);
+  assert.equal(database.prepare('SELECT COUNT(*) AS count FROM parties').get().count, 0);
+  assert.equal(
+    database.prepare('SELECT COUNT(*) AS count FROM party_services').get().count,
+    0,
+  );
+
+  const missingDeleteResponse = await fetch(`${apiUrl}/${party.id}`, {
+    method: 'DELETE',
+  });
+  assert.equal(missingDeleteResponse.status, 404);
+});

@@ -1,16 +1,18 @@
-# React + Vite
+# PartyTime frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend em React, TypeScript e Vite. O React Router organiza as páginas:
 
-Currently, two official plugins are available:
+- `/`: página inicial.
+- `/parties`: consulta a lista de festas da API.
+- `/parties/:id`: consulta uma festa pelo ID.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Configure `VITE_API_URL` em `.env` para apontar à origem da API; o valor padrão é `http://localhost:3000`. As chamadas usam o prefixo `/api/parties`.
 
-## React Compiler
+## Desenvolvimento
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```sh
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Valide as alterações com `npm run typecheck`, `npm run lint` e `npm run build`.
