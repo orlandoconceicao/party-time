@@ -1,11 +1,15 @@
-const database = require('../config/database');
+const database = require("../config/database");
 
 function getAllServices(request, response) {
-  const services = database.prepare(`
+  const services = database
+    .prepare(
+      `
     SELECT id, name, description, price, image
     FROM services
     ORDER BY name COLLATE NOCASE, id
-  `).all();
+  `,
+    )
+    .all();
 
   response.json(services);
 }

@@ -1,1 +1,1 @@
-module.exports = require('../db/conn');
+module.exports = require("../db/conn");

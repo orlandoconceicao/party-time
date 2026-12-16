@@ -1,14 +1,14 @@
-const cors = require('cors');
-const express = require('express');
-const database = require('./config/database');
-const initDatabase = require('./config/initDatabase');
-const errorHandler = require('./middlewares/errorHandler');
+const cors = require("cors");
+const express = require("express");
+const database = require("./config/database");
+const initDatabase = require("./config/initDatabase");
+const errorHandler = require("./middlewares/errorHandler");
 
 const app = express();
 const port = process.env.PORT || 3000;
 
 initDatabase(database);
-const routes = require('./routes');
+const routes = require("./routes");
 
 app.use(cors());
 app.use(express.json());

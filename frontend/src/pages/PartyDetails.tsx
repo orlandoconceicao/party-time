@@ -81,9 +81,19 @@ function PartyDetails() {
 
   return (
     <section>
-      <Link className="back-link" to="/parties">← Voltar para festas</Link>
-      {loading && <p className="state-panel" role="status">Carregando festa...</p>}
-      {!loading && error && <p className="state-panel error" role="alert">{error}</p>}
+      <Link className="back-link" to="/parties">
+        ← Voltar para festas
+      </Link>
+      {loading && (
+        <p className="state-panel" role="status">
+          Carregando festa...
+        </p>
+      )}
+      {!loading && error && (
+        <p className="state-panel error" role="alert">
+          {error}
+        </p>
+      )}
       {!loading && !error && party && (
         <>
           <p className="eyebrow">Detalhes da festa</p>
@@ -105,10 +115,14 @@ function PartyDetails() {
                   {party.services.length > 0 ? (
                     <ul className="detail-services">
                       {party.services.map((serviceId) => {
-                        const service = services.find((item) => item.id === serviceId)
+                        const service = services.find(
+                          (item) => item.id === serviceId,
+                        )
                         return (
                           <li key={serviceId}>
-                            <span>{service?.name ?? `Serviço #${serviceId}`}</span>
+                            <span>
+                              {service?.name ?? `Serviço #${serviceId}`}
+                            </span>
                             {service && (
                               <span className="detail-service-price">
                                 {currency.format(service.price)}
@@ -118,14 +132,23 @@ function PartyDetails() {
                         )
                       })}
                     </ul>
-                  ) : 'Nenhum serviço'}
+                  ) : (
+                    'Nenhum serviço'
+                  )}
                 </dd>
               </div>
             </dl>
           </article>
-          {deleteError && <p className="form-error" role="alert">{deleteError}</p>}
+          {deleteError && (
+            <p className="form-error" role="alert">
+              {deleteError}
+            </p>
+          )}
           <div className="party-detail-actions">
-            <Link className="button-link compact-button" to={`/parties/${party.id}/edit`}>
+            <Link
+              className="button-link compact-button"
+              to={`/parties/${party.id}/edit`}
+            >
               Editar festa
             </Link>
             <button

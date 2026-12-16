@@ -12,7 +12,7 @@ const insertPartyService = db.prepare(`
 
 const findServices = db.prepare("SELECT id FROM services WHERE id = ?");
 const deletePartyServices = db.prepare(
-  "DELETE FROM party_services WHERE party_id = ?"
+  "DELETE FROM party_services WHERE party_id = ?",
 );
 const updatePartyRow = db.prepare(`
   UPDATE parties
@@ -38,7 +38,7 @@ function validateServices(services) {
 
   if (
     services.some(
-      (serviceId) => !Number.isSafeInteger(serviceId) || serviceId <= 0
+      (serviceId) => !Number.isSafeInteger(serviceId) || serviceId <= 0,
     )
   ) {
     throw createRequestError("Cada serviço deve ter um ID inteiro positivo");
@@ -46,7 +46,7 @@ function validateServices(services) {
 
   if (new Set(services).size !== services.length) {
     throw createRequestError(
-      "A lista de serviços não pode conter IDs repetidos"
+      "A lista de serviços não pode conter IDs repetidos",
     );
   }
 
@@ -86,13 +86,15 @@ function mapPartyRows(rows) {
 
 function findAllParties() {
   const rows = db
-    .prepare(`
+    .prepare(
+      `
       SELECT p.id, p.title, p.author, p.description, p.budget, p.image,
              ps.service_id
       FROM parties p
       LEFT JOIN party_services ps ON ps.party_id = p.id
       ORDER BY p.id, ps.id
-    `)
+    `,
+    )
     .all();
 
   return mapPartyRows(rows);
@@ -100,14 +102,16 @@ function findAllParties() {
 
 function findPartyById(partyId) {
   const rows = db
-    .prepare(`
+    .prepare(
+      `
       SELECT p.id, p.title, p.author, p.description, p.budget, p.image,
              ps.service_id
       FROM parties p
       LEFT JOIN party_services ps ON ps.party_id = p.id
       WHERE p.id = ?
       ORDER BY ps.id
-    `)
+    `,
+    )
     .all(partyId);
 
   return mapPartyRows(rows)[0] ?? null;

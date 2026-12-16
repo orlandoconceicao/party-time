@@ -18,8 +18,9 @@ export interface Service {
 
 export type PartyInput = Omit<Party, 'id'>
 
-const apiUrl = (import.meta.env.VITE_API_URL || 'http://localhost:3000')
-  .replace(/\/$/, '')
+const apiUrl = (
+  import.meta.env.VITE_API_URL || 'http://localhost:3000'
+).replace(/\/$/, '')
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null
@@ -63,8 +64,7 @@ async function requestJson<T>(
 
   if (!response.ok) {
     const message =
-      isRecord(body) &&
-      typeof body.error === 'string'
+      isRecord(body) && typeof body.error === 'string'
         ? body.error
         : 'Não foi possível concluir a solicitação.'
     throw new Error(message)
@@ -104,7 +104,9 @@ export function getServices(signal?: AbortSignal): Promise<Service[]> {
     `${apiUrl}/api/services`,
     (body) => {
       if (!Array.isArray(body) || !body.every(isService)) {
-        throw new Error('A resposta da API não contém uma lista de serviços válida.')
+        throw new Error(
+          'A resposta da API não contém uma lista de serviços válida.',
+        )
       }
       return body
     },
@@ -116,16 +118,11 @@ export function createParty(
   party: PartyInput,
   signal?: AbortSignal,
 ): Promise<Party> {
-  return requestJson(
-    `${apiUrl}/api/parties`,
-    parseParty,
-    signal,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(party),
-    },
-  )
+  return requestJson(`${apiUrl}/api/parties`, parseParty, signal, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(party),
+  })
 }
 
 export function updateParty(

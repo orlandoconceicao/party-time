@@ -8,7 +8,9 @@ function NotFound() {
       <p className="page-description">
         O endereço acessado não corresponde a uma página do PartyTime.
       </p>
-      <Link className="button-link" to="/">Voltar ao início</Link>
+      <Link className="button-link" to="/">
+        Voltar ao início
+      </Link>
     </section>
   )
 }

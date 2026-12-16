@@ -24,7 +24,9 @@ function PartyForm({ initialParty, backHref, onSubmit }: PartyFormProps) {
   const [servicesError, setServicesError] = useState('')
   const [title, setTitle] = useState(initialParty?.title ?? '')
   const [author, setAuthor] = useState(initialParty?.author ?? '')
-  const [description, setDescription] = useState(initialParty?.description ?? '')
+  const [description, setDescription] = useState(
+    initialParty?.description ?? '',
+  )
   const [budget, setBudget] = useState(
     initialParty ? String(initialParty.budget) : '',
   )
@@ -97,10 +99,15 @@ function PartyForm({ initialParty, backHref, onSubmit }: PartyFormProps) {
       </Link>
       <div className="section-heading">
         <div>
-          <p className="eyebrow">{editing ? 'Atualize os dados' : 'Vamos planejar'}</p>
-          <h1 className="page-title">{editing ? 'Editar festa' : 'Criar festa'}</h1>
+          <p className="eyebrow">
+            {editing ? 'Atualize os dados' : 'Vamos planejar'}
+          </p>
+          <h1 className="page-title">
+            {editing ? 'Editar festa' : 'Criar festa'}
+          </h1>
           <p className="page-description">
-            Preencha os dados do evento e escolha os serviços que farão parte dele.
+            Preencha os dados do evento e escolha os serviços que farão parte
+            dele.
           </p>
         </div>
       </div>
@@ -160,18 +167,32 @@ function PartyForm({ initialParty, backHref, onSubmit }: PartyFormProps) {
 
         <fieldset className="service-picker">
           <legend>Serviços para a festa</legend>
-          <p className="form-hint">Selecione um ou mais serviços cadastrados.</p>
-          {servicesLoading && <p className="inline-state" role="status">Carregando serviços...</p>}
+          <p className="form-hint">
+            Selecione um ou mais serviços cadastrados.
+          </p>
+          {servicesLoading && (
+            <p className="inline-state" role="status">
+              Carregando serviços...
+            </p>
+          )}
           {!servicesLoading && servicesError && (
-            <p className="inline-state error-text" role="alert">{servicesError}</p>
+            <p className="inline-state error-text" role="alert">
+              {servicesError}
+            </p>
           )}
           {!servicesLoading && !servicesError && services.length === 0 && (
-            <p className="inline-state">Nenhum serviço disponível no momento. Você pode cadastrar a festa sem serviços.</p>
+            <p className="inline-state">
+              Nenhum serviço disponível no momento. Você pode cadastrar a festa
+              sem serviços.
+            </p>
           )}
           {!servicesLoading && !servicesError && services.length > 0 && (
             <div className="service-grid">
               {services.map((service) => (
-                <label className={`service-option${selectedServices.includes(service.id) ? ' selected' : ''}`} key={service.id}>
+                <label
+                  className={`service-option${selectedServices.includes(service.id) ? ' selected' : ''}`}
+                  key={service.id}
+                >
                   <input
                     checked={selectedServices.includes(service.id)}
                     onChange={() => toggleService(service.id)}
@@ -182,18 +203,34 @@ function PartyForm({ initialParty, backHref, onSubmit }: PartyFormProps) {
                     <strong>{service.name}</strong>
                     <span>{service.description}</span>
                   </span>
-                  <span className="service-price">{currency.format(service.price)}</span>
+                  <span className="service-price">
+                    {currency.format(service.price)}
+                  </span>
                 </label>
               ))}
             </div>
           )}
         </fieldset>
 
-        {submitError && <p className="form-error" role="alert">{submitError}</p>}
+        {submitError && (
+          <p className="form-error" role="alert">
+            {submitError}
+          </p>
+        )}
         <div className="form-actions">
-          <Link className="cancel-link" to={backHref}>Cancelar</Link>
-          <button className="button-link" disabled={submitting || servicesLoading} type="submit">
-            {submitting ? 'Salvando...' : editing ? 'Salvar alterações' : 'Cadastrar festa'}
+          <Link className="cancel-link" to={backHref}>
+            Cancelar
+          </Link>
+          <button
+            className="button-link"
+            disabled={submitting || servicesLoading}
+            type="submit"
+          >
+            {submitting
+              ? 'Salvando...'
+              : editing
+                ? 'Salvar alterações'
+                : 'Cadastrar festa'}
           </button>
         </div>
       </form>

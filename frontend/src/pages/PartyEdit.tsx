@@ -53,8 +53,16 @@ function PartyEdit() {
 
   return (
     <>
-      {loading && <p className="state-panel" role="status">Carregando festa...</p>}
-      {!loading && error && <p className="state-panel error" role="alert">{error}</p>}
+      {loading && (
+        <p className="state-panel" role="status">
+          Carregando festa...
+        </p>
+      )}
+      {!loading && error && (
+        <p className="state-panel error" role="alert">
+          {error}
+        </p>
+      )}
       {!loading && !error && party && (
         <PartyForm
           key={party.id}

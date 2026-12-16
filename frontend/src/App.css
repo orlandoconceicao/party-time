@@ -98,7 +98,11 @@
 .hero-panel {
   align-items: center;
   background:
-    radial-gradient(ellipse at 85% 20%, rgba(170, 59, 255, 0.14), transparent 34%),
+    radial-gradient(
+      ellipse at 85% 20%,
+      rgba(170, 59, 255, 0.14),
+      transparent 34%
+    ),
     var(--surface);
   border: 1px solid var(--border);
   border-radius: 24px;
@@ -136,7 +140,9 @@
   justify-content: center;
   padding: 12px 18px;
   text-decoration: none;
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
   margin-top: 28px;
   min-height: 46px;
   font-family: inherit;
@@ -239,7 +245,10 @@
   flex-direction: column;
   min-height: 190px;
   padding: 22px;
-  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .party-card:hover {
@@ -443,7 +452,9 @@
   outline: none;
   padding: 11px 13px;
   resize: vertical;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
   width: 100%;
 }
 
@@ -496,7 +507,9 @@
   display: flex;
   gap: 13px;
   padding: 14px;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .service-option:hover,
