@@ -16,6 +16,8 @@ export interface Service {
   image: string | null
 }
 
+export type PartyInput = Omit<Party, 'id'>
+
 const apiUrl = (import.meta.env.VITE_API_URL || 'http://localhost:3000')
   .replace(/\/$/, '')
 
@@ -111,7 +113,7 @@ export function getServices(signal?: AbortSignal): Promise<Service[]> {
 }
 
 export function createParty(
-  party: Omit<Party, 'id' | 'image'> & { image?: string | null },
+  party: PartyInput,
   signal?: AbortSignal,
 ): Promise<Party> {
   return requestJson(
@@ -123,5 +125,35 @@ export function createParty(
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(party),
     },
+  )
+}
+
+export function updateParty(
+  id: string,
+  party: PartyInput,
+  signal?: AbortSignal,
+): Promise<Party> {
+  return requestJson(
+    `${apiUrl}/api/parties/${encodeURIComponent(id)}`,
+    parseParty,
+    signal,
+    {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(party),
+    },
+  )
+}
+
+export function deleteParty(id: string, signal?: AbortSignal): Promise<void> {
+  return requestJson(
+    `${apiUrl}/api/parties/${encodeURIComponent(id)}`,
+    (body) => {
+      if (body !== null) {
+        throw new Error('A resposta da API não confirmou a exclusão da festa.')
+      }
+    },
+    signal,
+    { method: 'DELETE' },
   )
 }

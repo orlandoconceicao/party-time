@@ -326,6 +326,21 @@
   padding: clamp(22px, 5vw, 36px);
 }
 
+.party-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.danger-button {
+  background: #a12c2c;
+}
+
+.danger-button:hover {
+  background: #842323;
+}
+
 .party-details dl {
   display: grid;
   gap: 18px;

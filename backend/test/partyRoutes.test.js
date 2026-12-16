@@ -144,11 +144,16 @@ test('PUT substitui a festa e serviços atomicamente e DELETE remove os relacion
   const invalidUpdateResponse = await fetch(`${apiUrl}/${party.id}`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ...updatedData, services: [999] }),
+    body: JSON.stringify({
+      ...updatedData,
+      title: 'Atualização inválida',
+      services: [999],
+    }),
   });
   assert.equal(invalidUpdateResponse.status, 400);
   const unchangedParty = Party.findById(party.id);
   assert.equal(unchangedParty.title, updatedData.title);
+  assert.equal(unchangedParty.budget, updatedData.budget);
   assert.deepEqual(unchangedParty.services, [serviceIds[2]]);
 
   const deleteResponse = await fetch(`${apiUrl}/${party.id}`, {

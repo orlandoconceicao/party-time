@@ -1,6 +1,12 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { getParty, getServices, type Party, type Service } from '../services/partyService'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import {
+  deleteParty,
+  getParty,
+  getServices,
+  type Party,
+  type Service,
+} from '../services/partyService'
 
 const currency = new Intl.NumberFormat('pt-BR', {
   style: 'currency',
@@ -9,10 +15,13 @@ const currency = new Intl.NumberFormat('pt-BR', {
 
 function PartyDetails() {
   const { id } = useParams()
+  const navigate = useNavigate()
   const [party, setParty] = useState<Party | null>(null)
   const [services, setServices] = useState<Service[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [deleteError, setDeleteError] = useState('')
+  const [deleting, setDeleting] = useState(false)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -48,6 +57,27 @@ function PartyDetails() {
 
     return () => controller.abort()
   }, [id])
+
+  async function handleDelete() {
+    if (!id || !window.confirm('Tem certeza que deseja excluir esta festa?')) {
+      return
+    }
+
+    setDeleteError('')
+    setDeleting(true)
+    try {
+      await deleteParty(id)
+      navigate('/parties', { replace: true })
+    } catch (requestError: unknown) {
+      setDeleteError(
+        requestError instanceof Error
+          ? requestError.message
+          : 'Não foi possível excluir a festa.',
+      )
+    } finally {
+      setDeleting(false)
+    }
+  }
 
   return (
     <section>
@@ -93,6 +123,20 @@ function PartyDetails() {
               </div>
             </dl>
           </article>
+          {deleteError && <p className="form-error" role="alert">{deleteError}</p>}
+          <div className="party-detail-actions">
+            <Link className="button-link compact-button" to={`/parties/${party.id}/edit`}>
+              Editar festa
+            </Link>
+            <button
+              className="button-link compact-button danger-button"
+              disabled={deleting}
+              onClick={handleDelete}
+              type="button"
+            >
+              {deleting ? 'Excluindo...' : 'Excluir festa'}
+            </button>
+          </div>
         </>
       )}
     </section>

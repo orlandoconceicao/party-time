@@ -5,6 +5,7 @@ import NotFound from './pages/NotFound'
 import Parties from './pages/Parties'
 import PartyCreate from './pages/PartyCreate'
 import PartyDetails from './pages/PartyDetails'
+import PartyEdit from './pages/PartyEdit'
 import './App.css'
 
 function App() {
@@ -15,6 +16,7 @@ function App() {
           <Route index element={<Home />} />
           <Route path="parties" element={<Parties />} />
           <Route path="parties/new" element={<PartyCreate />} />
+          <Route path="parties/:id/edit" element={<PartyEdit />} />
           <Route path="parties/:id" element={<PartyDetails />} />
           <Route path="*" element={<NotFound />} />
         </Route>

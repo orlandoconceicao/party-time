@@ -19,7 +19,7 @@ O Party Time permite manter um catálogo de serviços e montar festas selecionan
 - JavaScript
 - React e React Router no frontend.
 - Node.js no backend.
-- Banco de dados para persistir festas e serviços.
+- SQLite para persistir festas, serviços e seus relacionamentos.
 
 ## Como funciona
 
