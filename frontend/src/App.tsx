@@ -3,6 +3,7 @@ import AppLayout from './components/AppLayout'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 import Parties from './pages/Parties'
+import PartyCreate from './pages/PartyCreate'
 import PartyDetails from './pages/PartyDetails'
 import './App.css'
 
@@ -13,6 +14,7 @@ function App() {
         <Route element={<AppLayout />}>
           <Route index element={<Home />} />
           <Route path="parties" element={<Parties />} />
+          <Route path="parties/new" element={<PartyCreate />} />
           <Route path="parties/:id" element={<PartyDetails />} />
           <Route path="*" element={<NotFound />} />
         </Route>

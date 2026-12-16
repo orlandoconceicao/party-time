@@ -1,5 +1,7 @@
-const router = require("express").Router();
+const router = require('express').Router();
 
-const serviceController = require("../controllers/serviceController");
+const { getAllServices } = require('../controllers/serviceController');
+
+router.get('/', getAllServices);
 
 module.exports = router;

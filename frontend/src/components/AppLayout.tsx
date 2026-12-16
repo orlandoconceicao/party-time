@@ -11,6 +11,7 @@ function AppLayout() {
         <nav className="site-nav" aria-label="Navegação principal">
           <NavLink to="/" end>Início</NavLink>
           <NavLink to="/parties">Festas</NavLink>
+          <NavLink className="nav-create" to="/parties/new">Criar festa</NavLink>
         </nav>
       </header>
       <main className="page-content">

@@ -65,6 +65,11 @@ function getAllParties(request, response) {
   response.json(Party.findAll());
 }
 
+function createParty(request, response) {
+  const party = Party.create(getPartyData(request.body));
+  return response.status(201).json(party);
+}
+
 function getParty(request, response) {
   const party = Party.findById(getPartyId(request.params.id));
   if (!party) {
@@ -96,4 +101,10 @@ function deleteParty(request, response) {
   return response.status(204).end();
 }
 
-module.exports = { getAllParties, getParty, updateParty, deleteParty };
+module.exports = {
+  getAllParties,
+  createParty,
+  getParty,
+  updateParty,
+  deleteParty,
+};

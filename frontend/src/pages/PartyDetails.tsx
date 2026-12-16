@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { getParty, type Party } from '../services/partyService'
+import { getParty, getServices, type Party, type Service } from '../services/partyService'
 
 const currency = new Intl.NumberFormat('pt-BR', {
   style: 'currency',
@@ -10,6 +10,7 @@ const currency = new Intl.NumberFormat('pt-BR', {
 function PartyDetails() {
   const { id } = useParams()
   const [party, setParty] = useState<Party | null>(null)
+  const [services, setServices] = useState<Service[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
@@ -22,8 +23,14 @@ function PartyDetails() {
       return () => controller.abort()
     }
 
-    getParty(id, controller.signal)
-      .then(setParty)
+    Promise.all([
+      getParty(id, controller.signal),
+      getServices(controller.signal),
+    ])
+      .then(([loadedParty, loadedServices]) => {
+        setParty(loadedParty)
+        setServices(loadedServices)
+      })
       .catch((requestError: unknown) => {
         if (!controller.signal.aborted) {
           setError(
@@ -65,9 +72,23 @@ function PartyDetails() {
               <div>
                 <dt>Serviços associados</dt>
                 <dd>
-                  {party.services.length > 0
-                    ? party.services.map((serviceId) => `#${serviceId}`).join(', ')
-                    : 'Nenhum serviço'}
+                  {party.services.length > 0 ? (
+                    <ul className="detail-services">
+                      {party.services.map((serviceId) => {
+                        const service = services.find((item) => item.id === serviceId)
+                        return (
+                          <li key={serviceId}>
+                            <span>{service?.name ?? `Serviço #${serviceId}`}</span>
+                            {service && (
+                              <span className="detail-service-price">
+                                {currency.format(service.price)}
+                              </span>
+                            )}
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  ) : 'Nenhum serviço'}
                 </dd>
               </div>
             </dl>

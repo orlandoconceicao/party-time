@@ -8,48 +8,63 @@ export interface Party {
   services: number[]
 }
 
+export interface Service {
+  id: number
+  name: string
+  description: string
+  price: number
+  image: string | null
+}
+
 const apiUrl = (import.meta.env.VITE_API_URL || 'http://localhost:3000')
   .replace(/\/$/, '')
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null
+}
+
 function isParty(value: unknown): value is Party {
   return (
-    typeof value === 'object' &&
-    value !== null &&
-    'id' in value &&
+    isRecord(value) &&
     Number.isSafeInteger(value.id) &&
-    'title' in value &&
     typeof value.title === 'string' &&
-    'author' in value &&
     typeof value.author === 'string' &&
-    'description' in value &&
     typeof value.description === 'string' &&
-    'budget' in value &&
     typeof value.budget === 'number' &&
     Number.isFinite(value.budget) &&
-    'image' in value &&
     (typeof value.image === 'string' || value.image === null) &&
-    'services' in value &&
     Array.isArray(value.services) &&
     value.services.every(Number.isSafeInteger)
   )
 }
 
+function isService(value: unknown): value is Service {
+  return (
+    isRecord(value) &&
+    Number.isSafeInteger(value.id) &&
+    typeof value.name === 'string' &&
+    typeof value.description === 'string' &&
+    typeof value.price === 'number' &&
+    Number.isFinite(value.price) &&
+    (typeof value.image === 'string' || value.image === null)
+  )
+}
+
 async function requestJson<T>(
-  path: string,
+  url: string,
   parse: (body: unknown) => T,
   signal?: AbortSignal,
+  init?: RequestInit,
 ): Promise<T> {
-  const response = await fetch(`${apiUrl}/api/parties${path}`, { signal })
-  const body: unknown = await response.json()
+  const response = await fetch(url, { ...init, signal })
+  const body: unknown = await response.json().catch(() => null)
 
   if (!response.ok) {
     const message =
-      typeof body === 'object' &&
-      body !== null &&
-      'error' in body &&
+      isRecord(body) &&
       typeof body.error === 'string'
         ? body.error
-        : 'Não foi possível carregar a festa.'
+        : 'Não foi possível concluir a solicitação.'
     throw new Error(message)
   }
 
@@ -71,9 +86,42 @@ function parseParty(body: unknown): Party {
 }
 
 export function getParties(signal?: AbortSignal): Promise<Party[]> {
-  return requestJson('', parseParties, signal)
+  return requestJson(`${apiUrl}/api/parties`, parseParties, signal)
 }
 
 export function getParty(id: string, signal?: AbortSignal): Promise<Party> {
-  return requestJson(`/${encodeURIComponent(id)}`, parseParty, signal)
+  return requestJson(
+    `${apiUrl}/api/parties/${encodeURIComponent(id)}`,
+    parseParty,
+    signal,
+  )
+}
+
+export function getServices(signal?: AbortSignal): Promise<Service[]> {
+  return requestJson(
+    `${apiUrl}/api/services`,
+    (body) => {
+      if (!Array.isArray(body) || !body.every(isService)) {
+        throw new Error('A resposta da API não contém uma lista de serviços válida.')
+      }
+      return body
+    },
+    signal,
+  )
+}
+
+export function createParty(
+  party: Omit<Party, 'id' | 'image'> & { image?: string | null },
+  signal?: AbortSignal,
+): Promise<Party> {
+  return requestJson(
+    `${apiUrl}/api/parties`,
+    parseParty,
+    signal,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(party),
+    },
+  )
 }

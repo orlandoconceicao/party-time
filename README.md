@@ -8,7 +8,7 @@ O Party Time permite manter um catálogo de serviços e montar festas selecionan
 
 ## Funcionalidades
 
-- Cadastrar, listar, consultar, editar e excluir serviços.
+- Consultar o catálogo de serviços disponível no banco de dados.
 - Criar festas associadas aos serviços escolhidos.
 - Listar todas as festas e visualizar os detalhes de uma festa.
 - Editar e excluir festas existentes.
@@ -42,14 +42,16 @@ O arquivo do banco é criado em `backend/database/party_time.db` por padrão. O 
 
 ## API de festas
 
-As rotas abaixo usam o prefixo `/api/parties`:
+As rotas abaixo usam o prefixo `/api`:
 
+- `GET /api/services`: lista os serviços existentes no banco, incluindo nome, descrição e preço.
 - `GET /api/parties`: lista festas e os IDs dos serviços associados.
+- `POST /api/parties`: cria uma festa com título, organizador, descrição, orçamento e IDs existentes em `services`; imagem é opcional.
 - `GET /api/parties/:id`: consulta uma festa pelo ID.
 - `PUT /api/parties/:id`: atualiza título, organizador, descrição, orçamento, imagem e a lista de IDs em `services`.
 - `DELETE /api/parties/:id`: exclui a festa e seus relacionamentos; retorna `204` quando concluído.
 
-IDs inválidos retornam `400`, registros inexistentes retornam `404` e atualizações das festas e seus serviços são realizadas na mesma transação SQLite.
+IDs de serviços inválidos retornam `400`, registros inexistentes retornam `404`; criação e atualização da festa e dos relacionamentos com serviços são realizadas na mesma transação SQLite.
 
 ## Autor
 

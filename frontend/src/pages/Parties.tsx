@@ -42,6 +42,7 @@ function Parties() {
           <p className="eyebrow">PartyTime</p>
           <h1 className="page-title">Festas</h1>
         </div>
+        <Link className="button-link compact-button" to="/parties/new">Criar festa</Link>
       </div>
 
       {loading && <p className="state-panel" role="status">Carregando festas...</p>}
@@ -55,6 +56,7 @@ function Parties() {
             <article className="party-card" key={party.id}>
               <h2>{party.title}</h2>
               <p>{party.description}</p>
+              <p className="card-kicker">Organizada por {party.author}</p>
               <p className="party-card-meta">
                 Orçamento: {currency.format(party.budget)} · {party.services.length}{' '}
                 {party.services.length === 1 ? 'serviço' : 'serviços'}

@@ -76,6 +76,48 @@ test('GET lista festas, retorna relacionamentos e trata IDs inválidos ou ausent
   assert.equal(missingIdResponse.status, 404);
 });
 
+test('GET serviços lista o catálogo existente e POST cria festa com serviços válidos', async () => {
+  const serviceIds = createServices();
+
+  const servicesResponse = await fetch(apiUrl.replace('/api/parties', '/api/services'));
+  assert.equal(servicesResponse.status, 200);
+  assert.deepEqual(await servicesResponse.json(), [
+    { id: serviceIds[2], name: 'Buffet', description: 'Serviço de buffet', price: 75, image: null },
+    { id: serviceIds[0], name: 'Local', description: 'Espaço para eventos', price: 100, image: null },
+    { id: serviceIds[1], name: 'Som', description: 'Equipamento de som', price: 50, image: null },
+  ]);
+
+  const partyData = {
+    title: 'Celebração',
+    author: 'Pessoa organizadora',
+    description: 'Comemoração especial',
+    budget: 1200,
+    services: [serviceIds[0], serviceIds[2]],
+  };
+  const createResponse = await fetch(apiUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(partyData),
+  });
+
+  assert.equal(createResponse.status, 201);
+  const createdParty = await createResponse.json();
+  assert.deepEqual(createdParty, {
+    id: createdParty.id,
+    ...partyData,
+    image: null,
+  });
+  assert.deepEqual(Party.findById(createdParty.id), createdParty);
+
+  const invalidCreateResponse = await fetch(apiUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...partyData, services: [999] }),
+  });
+  assert.equal(invalidCreateResponse.status, 400);
+  assert.equal(database.prepare('SELECT COUNT(*) AS count FROM parties').get().count, 1);
+});
+
 test('PUT substitui a festa e serviços atomicamente e DELETE remove os relacionamentos', async () => {
   const serviceIds = createServices();
   const party = createParty(serviceIds.slice(0, 2));
